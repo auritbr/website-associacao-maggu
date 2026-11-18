@@ -1,0 +1,241 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-red: var(--brand-red);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-petrol: var(--brand-petrol);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-gray: var(--brand-gray);
+  --color-brand-soft: var(--brand-soft);
+  --color-document-blue: #00689D;
+  --color-document-amber: #FD9D24;
+  --color-document-green: #3F7E44;
+  --color-platform-youtube: #FF0000;
+  --color-platform-spotify: #1DB954;
+  --color-platform-spotify-ink: #137A38;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --brand-red: #ED1C24;
+  --brand-cyan: #08B9E6;
+  --brand-petrol: #00384C;
+  --brand-gold: #FFB400;
+  --brand-orange: #FF7A00;
+  --brand-lime: #B8DC4B;
+  --brand-ink: #00384C;
+  --brand-gray: #565656;
+  --brand-soft: #F4F4F2;
+
+  --background: #FFFFFF;
+  --foreground: #00384C;
+  --card: #FFFFFF;
+  --card-foreground: #00384C;
+  --primary: #00384C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F4F4F2;
+  --secondary-foreground: #00384C;
+  --muted: #F4F4F2;
+  --muted-foreground: #565656;
+  --accent: #ED1C24;
+  --accent-foreground: #FFFFFF;
+  --destructive: #ED1C24;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E5E2;
+  --input: #E5E5E2;
+  --ring: #08B9E6;
+}
+
+/* Accessibility helpers — each option acts only on its own responsibility */
+
+/* Alto contraste: reforço controlado de texto, bordas e links (sem filtros globais) */
+html.a11y-highcontrast {
+  --brand-gray: #2C2C2C;
+  --muted-foreground: #2C2C2C;
+  --foreground: #001E29;
+  --brand-ink: #001E29;
+  --border: #9AA3A7;
+  --input: #9AA3A7;
+}
+html.a11y-highcontrast :is(p, li, span, dd, dt, label, figcaption) { color: inherit; }
+html.a11y-highcontrast .text-brand-gray,
+html.a11y-highcontrast .text-muted-foreground { color: #2C2C2C !important; }
+html.a11y-highcontrast :is(h1, h2, h3, h4, h5, h6) { color: #001E29; }
+html.a11y-highcontrast :is(section, article, aside) :is(a):not([class*="rounded-full"]):not([role="button"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.a11y-highcontrast :is(input, textarea, select) { border-color: #6B7478; }
+
+/* Escala de cinza: aplicada ao conteúdo, preservando modais e controles de acessibilidade */
+html.a11y-grayscale body > *:not(:has([role="dialog"])):not(:has([data-a11y-ui])) {
+  filter: grayscale(1);
+}
+
+/* Destacar links textuais (não afeta botões, cards ou ícones) */
+html.a11y-underline a:not([class*="rounded-full"]):not([role="button"]):not(:has(> svg:only-child)) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Fonte para leitura facilitada (fontes já disponíveis no sistema) */
+html.a11y-readable body,
+html.a11y-readable :is(h1, h2, h3, h4, h5, h6, p, li, a, button, input, textarea, select) {
+  font-family: Verdana, Tahoma, Arial, ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Espaçamento de texto moderado, restrito a blocos de leitura */
+html.a11y-spacing :is(p, li, dd, blockquote) {
+  letter-spacing: 0.02em;
+  word-spacing: 0.06em;
+  line-height: 1.85;
+}
+html.a11y-spacing :is(h1, h2, h3, h4) { line-height: 1.35; }
+
+html.a11y-pause *, html.a11y-pause *::before, html.a11y-pause *::after {
+  animation: none !important; transition: none !important;
+}
+
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html {
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    background: var(--background);
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--brand-ink);
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+  h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--brand-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--brand-cyan);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--brand-gold); color: var(--brand-ink); }
+}
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+}
+
+@utility no-scroll-x {
+  overflow-x: hidden;
+}
+
+/* Graphic textures */
+@utility hatched-circle {
+  background-image: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 8px);
+  border-radius: 9999px;
+}
+
+@utility diamond-grid {
+  background-image:
+    linear-gradient(45deg, currentColor 25%, transparent 25%),
+    linear-gradient(-45deg, currentColor 25%, transparent 25%);
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+}
+
+@utility brush-stroke {
+  position: relative;
+}
+@utility brush-stroke {
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -18px;
+    height: 14px;
+    background: currentColor;
+    border-radius: 999px;
+    transform: skewX(-14deg) scaleX(0.9);
+    filter: url(#brushFilter);
+  }
+}
+
+@keyframes curtain-left { from { transform: translateX(0); } to { transform: translateX(-102%); } }
+@keyframes curtain-right { from { transform: translateX(0); } to { transform: translateX(102%); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float-slow { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.animate-curtain-left { animation: curtain-left 1.8s cubic-bezier(.77,0,.18,1) forwards; }
+.animate-curtain-right { animation: curtain-right 1.8s cubic-bezier(.77,0,.18,1) forwards; }
+.animate-fade-up { animation: fade-up .8s ease-out both; }
+.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-curtain-left,
+  .animate-curtain-right,
+  .animate-fade-up,
+  .animate-float-slow,
+  .animate-spin-slow { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+html, body { overflow-x: hidden; }
+
+/* The shared closing section visually hands off directly to the footer. */
+#main:has([data-final-cta]) + footer { margin-top: 0; }
+
+/* Keep the VLibras launcher above nearby page controls. */
+div[vw].enabled {
+  top: calc(50% - 96px) !important;
+}
