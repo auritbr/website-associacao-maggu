@@ -14,7 +14,7 @@ export const Route = createFileRoute("/termos-de-uso")({
         content:
           "Conheça as condições para acesso e utilização dos ambientes digitais da Associação Sócio Cultural Maggu.",
       },
-      { property: "og:title", content: "Termos de Uso | Associação Maggu" },
+      { property: "og:title", content: "Termos de Uso" },
       {
         property: "og:description",
         content:

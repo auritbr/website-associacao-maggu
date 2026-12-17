@@ -58,7 +58,7 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Cultura, Formação e Território" },
+      { title: "Associação Maggu" },
       {
         name: "description",
         content:

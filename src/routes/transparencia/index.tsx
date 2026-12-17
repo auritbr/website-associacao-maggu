@@ -44,7 +44,7 @@ export const Route = createFileRoute("/transparencia/")({
   head: () => ({
     meta: [
       {
-        title: "Transparência | Associação Maggu",
+        title: "Transparência",
       },
       {
         name: "description",
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/transparencia/")({
       },
       {
         property: "og:title",
-        content: "Transparência | Associação Maggu",
+        content: "Transparência",
       },
       {
         property: "og:description",
